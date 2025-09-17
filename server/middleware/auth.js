@@ -1,75 +1,130 @@
+
+
+
 // // const jwt = require("jsonwebtoken");
-// // const User = require("../models/User");
+// // const Manager = require("../models/Manager");
 
 // // const authenticate = async (req, res, next) => {
 // //   try {
+// //     // Check for token in Authorization header
 // //     const authHeader = req.headers.authorization || "";
-// //     const token =
-// //       authHeader.startsWith("Bearer ") ? authHeader.slice(7) : req.cookies?.adminToken;
+// //     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
 
-// //     if (!token) return res.status(401).json({ message: "Missing token" });
+// //     if (!token) {
+// //       return res.status(401).json({ 
+// //         success: false,
+// //         message: "Authentication token required" 
+// //       });
+// //     }
 
-// //     const payload = jwt.verify(token, process.env.JWT_SECRET);
-// //     const user = await User.findById(payload.id);
-// //     if (!user) return res.status(401).json({ message: "Invalid token" });
+// //     // Verify the token
+// //     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback-secret-for-development');
+    
+// //     // Find the manager to ensure they still exist and are active
+// //     const manager = await Manager.findById(decoded.id);
+    
+// //     if (!manager) {
+// //       return res.status(401).json({ 
+// //         success: false,
+// //         message: "Invalid token. User not found." 
+// //       });
+// //     }
 
-// //     req.user = user; // attach for later
+// //     if (!manager.isActive) {
+// //       return res.status(401).json({ 
+// //         success: false,
+// //         message: "Account is deactivated. Please contact administrator." 
+// //       });
+// //     }
+
+// //     // Attach user information to the request
+// //     req.user = {
+// //       id: manager._id,
+// //       email: manager.email,
+// //       role: manager.role,
+// //       shop: manager.shop,
+// //       shopId: manager.shop.id
+// //     };
+
 // //     next();
 // //   } catch (err) {
 // //     console.error("Auth error:", err);
-// //     return res.status(401).json({ message: "Unauthorized" });
+    
+// //     if (err.name === "TokenExpiredError") {
+// //       return res.status(401).json({ 
+// //         success: false,
+// //         message: "Token expired. Please log in again." 
+// //       });
+// //     }
+    
+// //     if (err.name === "JsonWebTokenError") {
+// //       return res.status(401).json({ 
+// //         success: false,
+// //         message: "Invalid token. Please log in again." 
+// //       });
+// //     }
+    
+// //     return res.status(500).json({ 
+// //       success: false,
+// //       message: "Authentication server error." 
+// //     });
 // //   }
 // // };
 
-// // const isAdmin = (req, res, next) => {
-// //   if (!req.user) return res.status(401).json({ message: "Unauthorized" });
-// //   if (req.user.role !== "admin")
-// //     return res.status(403).json({ message: "Forbidden: admin only" });
-// //   next();
-// // };
+// // module.exports = { authenticate };
 
-// // module.exports = { authenticate, isAdmin };
 
 
 
 // const jwt = require("jsonwebtoken");
-// const User = require("../models/User");
+// const Manager = require("../models/Manager");
 
 // const authenticate = async (req, res, next) => {
 //   try {
-//     // Check for token in multiple locations
+//     // Check for token in Authorization header
 //     const authHeader = req.headers.authorization || "";
-//     const token = 
-//       authHeader.startsWith("Bearer ") ? authHeader.slice(7) : 
-//       req.cookies?.adminToken || 
-//       req.cookies?.managerToken ||
-//       req.query?.token;
+//     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
 
 //     if (!token) {
 //       return res.status(401).json({ 
 //         success: false,
-//         message: "Authentication required. Please log in." 
+//         message: "Authentication token required" 
 //       });
 //     }
 
-//     const payload = jwt.verify(token, process.env.JWT_SECRET);
-//     const user = await User.findById(payload.id).select("-password");
+//     // Verify the token
+//     const decoded = jwt.verify(
+//       token, 
+//       process.env.JWT_SECRET || 'fallback-secret-for-development'
+//     );
     
-//     if (!user) {
+//     // Find the manager to ensure they still exist and are active
+//     const manager = await Manager.findById(decoded.id).populate('shop');
+    
+//     if (!manager) {
 //       return res.status(401).json({ 
 //         success: false,
 //         message: "Invalid token. User not found." 
 //       });
 //     }
 
-//     if (!user.isActive) {
+//     if (!manager.isActive) {
 //       return res.status(401).json({ 
 //         success: false,
 //         message: "Account is deactivated. Please contact administrator." 
 //       });
 //     }
 
-//     req.user = user; // attach user object for later use
+//     // Attach user information to the request
+//     req.user = {
+//       id: manager._id,
+//       email: manager.email,
+//       role: manager.role,
+//       isAdmin: manager.role === "admin",
+//       shop: manager.shop,
+//       shopId: manager.shop?._id || manager.shop // Safe handling for both populated and non-populated cases
+//     };
+
 //     next();
 //   } catch (err) {
 //     console.error("Auth error:", err);
@@ -95,89 +150,7 @@
 //   }
 // };
 
-// const isAdmin = (req, res, next) => {
-//   if (!req.user) {
-//     return res.status(401).json({ 
-//       success: false,
-//       message: "Authentication required." 
-//     });
-//   }
-  
-//   if (req.user.role !== "admin") {
-//     return res.status(403).json({ 
-//       success: false,
-//       message: "Access denied. Admin privileges required." 
-//     });
-//   }
-  
-//   next();
-// };
-
-// const isManager = (req, res, next) => {
-//   if (!req.user) {
-//     return res.status(401).json({ 
-//       success: false,
-//       message: "Authentication required." 
-//     });
-//   }
-  
-//   if (req.user.role !== "manager" && req.user.role !== "admin") {
-//     return res.status(403).json({ 
-//       success: false,
-//       message: "Access denied. Manager or Admin privileges required." 
-//     });
-//   }
-  
-//   next();
-// };
-
-// const isManagerOrOwner = (req, res, next) => {
-//   if (!req.user) {
-//     return res.status(401).json({ 
-//       success: false,
-//       message: "Authentication required." 
-//     });
-//   }
-  
-//   // Allow admin, manager, or the owner of the resource
-//   if (req.user.role === "admin" || req.user.role === "manager") {
-//     return next();
-//   }
-  
-//   // For shop owners, check if they own the resource they're trying to access
-//   if (req.user.role === "owner") {
-//     // Assuming the resource has a shopId field that matches the user's shopId
-//     if (req.params.shopId && req.params.shopId !== req.user.shopId) {
-//       return res.status(403).json({ 
-//         success: false,
-//         message: "Access denied. You can only manage your own shop." 
-//       });
-//     }
-    
-//     return next();
-//   }
-  
-//   return res.status(403).json({ 
-//     success: false,
-//     message: "Access denied. Insufficient privileges." 
-//   });
-// };
-
-// // Optional: Rate limiting middleware for authentication endpoints
-// const authRateLimiter = (req, res, next) => {
-//   // Implement rate limiting logic here
-//   // You can use a package like express-rate-limit
-//   next();
-// };
-
-// module.exports = { 
-//   authenticate, 
-//   isAdmin, 
-//   isManager, 
-//   isManagerOrOwner,
-//   authRateLimiter
-// };
-
+// module.exports = authenticate;
 
 
 
@@ -186,7 +159,7 @@ const Manager = require("../models/Manager");
 
 const authenticate = async (req, res, next) => {
   try {
-    // Check for token in Authorization header
+    // Extract token from Authorization header
     const authHeader = req.headers.authorization || "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
 
@@ -197,12 +170,27 @@ const authenticate = async (req, res, next) => {
       });
     }
 
-    // Verify the token
+    
+const auth = (req, res, next) => {
+  const token = req.cookies?.token || (req.headers.authorization || '').split(' ')[1];
+  if (!token) return res.status(401).json({ message: 'Unauthorized' });
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = payload;
+    next();
+  } catch (err) {
+    return res.status(401).json({ message: 'Invalid token' });
+  }
+};
+
+
+    // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback-secret-for-development');
-    
-    // Find the manager to ensure they still exist and are active
-    const manager = await Manager.findById(decoded.id);
-    
+
+    // Find manager and populate shop details
+    const manager = await Manager.findById(decoded.id).populate('shop');
+
     if (!manager) {
       return res.status(401).json({ 
         success: false,
@@ -217,33 +205,35 @@ const authenticate = async (req, res, next) => {
       });
     }
 
-    // Attach user information to the request
+    // Attach user info to request
     req.user = {
       id: manager._id,
       email: manager.email,
       role: manager.role,
+      isAdmin: manager.role === "admin",
       shop: manager.shop,
-      shopId: manager.shop.id
+      shopId: manager.shop?._id || manager.shop // Handles populated or plain ID
     };
 
     next();
+
   } catch (err) {
     console.error("Auth error:", err);
-    
+
     if (err.name === "TokenExpiredError") {
       return res.status(401).json({ 
         success: false,
         message: "Token expired. Please log in again." 
       });
     }
-    
+
     if (err.name === "JsonWebTokenError") {
       return res.status(401).json({ 
         success: false,
         message: "Invalid token. Please log in again." 
       });
     }
-    
+
     return res.status(500).json({ 
       success: false,
       message: "Authentication server error." 
@@ -251,4 +241,4 @@ const authenticate = async (req, res, next) => {
   }
 };
 
-module.exports = { authenticate };
+module.exports = authenticate;

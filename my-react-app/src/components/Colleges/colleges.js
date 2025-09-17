@@ -1,0 +1,588 @@
+const collegesData = [
+  {
+    "id": 1,
+    "name": "Echelon Institute of Technology",
+    "exact-location": "Kabulpur, Kheri-Manjhawali Road, Naharpur, Faridabad",
+    "location": "Haryana",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnABzExk1tBZYCKCLK5V7YhZv19NliU5I_IrMiOxSCrw&s",
+    "ctc": "Highest CTC - 17LPA",
+    "description": "Echelon Institute of Technology is affliated with JC Bose University of Science & Technology, Faridabad, Haryana. This college is approved by Ministry of HRD, Government of India and Directorate of Technical Education, Haryana situated in Delhi NCR.",
+    "rating": 7.7,
+    "website":"https://eitfaridabad.com/"
+  },
+  {
+    "id": 2,
+    "name": "YMCA JC Bose",
+    "exact-location": "Faridabad",
+    "location": "Haryana",
+    "imageURL": "https://i.postimg.cc/cg4NH0pV/image.png",
+    "ctc": "Highest CTC - 29LPA",
+    "description": "J.C BOSE University of Science and Technology, YMCA, Faridabad aspires to be a nationally and internationally acclaimed leader in technical and higher education in all spheres which transforms the life of students through integration of teaching, research and character building",
+    "rating": 8.5,
+    "website":"https://www.jcboseust.ac.in/"
+  },
+  {
+    "id": 3,
+    "name": "Galgotias University",
+    "exact-location": "Yamuna Expy, Greater Noida",
+    "location": "UP",
+    "imageURL": "https://lh3.googleusercontent.com/p/AF1QipPzmD6ZdFZxk-6c7_uZgQt6YuRdJkS9zo8p9fv1=s1360-w1360-h1020",
+    "ctc": "Highest CTC - 29LPA",
+    "description": "Galgotias University, located in Uttar Pradesh and sponsored by Smt. Shakuntala Educational and Welfare Society, has been recognized as a leading academic institution by achieving the highest benchmark in academic excellence with NAAC A+ accreditation in the first cycle. ",
+    "rating": 8.8,
+    "website":"https://www.galgotiasuniversity.edu.in/"
+  },
+  {
+    "id": 4,
+    "name": "Manav Rachna",
+    "exact-location": "Faridabad",
+    "location": "Haryana",
+    "imageURL": "https://manavrachna.edu.in/assets/images/MRIIRS.webp",
+    "ctc": "Highest CTC- 23LPA",
+    "description": "Manav Rachna International Institute of Research and Studies (MRIIRS) is a leading institute in Haryana, offering a wide range of undergraduate and postgraduate programs in various disciplines.",
+    "rating": 8.6,
+    "website":"https://manavrachna.edu.in/"
+  },
+  {
+    "id": 5,
+    "name": "IIT Bombay",
+    "exact-location": "Powai, Mumbai",
+    "location": "Maharashtra",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1z90pacNUqq2ODR-2dV6Ay2rrTbOang5QNaOtOe9QPQ&s",
+    "ctc": "Highest CTC - 1.5 Crore",
+    "description": "IIT Bombay is one of the premier engineering institutes in India, known for its rigorous academics and top-notch research facilities.",
+    "rating": 9.5,
+    "website":"https://www.iitb.ac.in/"
+  },
+  
+  {
+    "id": 6,
+    "name": "DTU",
+    "exact-location": "Shahbad Daulatpur",
+    "location": "Delhi",
+    "imageURL": "https://images.shiksha.com/mediadata/images/1632465297phpyUzixv.jpeg",
+    "ctc": "Highest CTC - 40 LPA",
+    "description": "DTU is a prominent technical university in Delhi, offering a wide range of undergraduate and postgraduate programs in engineering and technology.",
+    "rating": 8.7,
+    "website":"https://dtu.ac.in/"
+  },
+  {
+    "id": 7,
+    "name": "Indian Institute of Science (IISc)",
+    "exact-location": "CV Raman Road, Bangalore",
+    "location": "Karnataka",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ47pHOiIzvSptCBeCbbG0eh9N0qM4OM1kSYfJiFnhXgw&s",
+    "ctc": "Highest CTC - 1.2 Crore",
+    "description": "IISc is India's leading institution for research and higher learning in science and engineering.",
+    "rating": 9.4,
+    "website":"https://iisc.ac.in/"
+  },
+  {
+    "id": 8,
+    "name": "University of Mumbai",
+    "exact-location": "Kalina, Santacruz East, Mumbai",
+    "location": "Maharashtra",
+    "imageURL": "https://mum.digitaluniversity.ac/user/pages/images/slides/slide1.jpg",
+    "ctc": "Highest CTC - 25 LPA",
+    "description": "The University of Mumbai is one of the oldest and premier universities in India, offering a wide range of courses in various disciplines.",
+    "rating": 8.9,
+    "website":"https://mu.ac.in/"
+  },
+  {
+    "id": 9,
+    "name": "Jawaharlal Nehru University (JNU)",
+    "exact-location": "New Mehrauli Road, New Delhi",
+    "location": "Delhi",
+    "imageURL": "https://images.shiksha.com/mediadata/images/articles/1677834266phpNc89ff.jpeg",
+    "ctc": "Highest CTC - 15 LPA",
+    "description": "JNU is a renowned university known for its academic excellence and vibrant campus culture.",
+    "rating": 9.1,
+    "website":"https://www.jnu.ac.in/main/"
+  },
+  {
+    "id": 10,
+    "name": "Anna University",
+    "exact-location": "Sardar Patel Road, Guindy, Chennai",
+    "location": "Tamil Nadu",
+    "imageURL": "https://www.annauniv.edu/images/main-slider/slide1.jpeg",
+    "ctc": "Highest CTC - 20 LPA",
+    "description": "Anna University is a prestigious technical university in Tamil Nadu, offering a wide range of engineering and technology programs.",
+    "rating": 8.5,
+    "website":"https://www.annauniv.edu/"
+  },
+  {
+    "id": 11,
+    "name": "IIT Delhi",
+    "exact-location": "Hauz Khas, New Delhi",
+    "location": "Delhi",
+    "imageURL": "https://ik.imagekit.io/syustaging/SYU_PREPROD/COVER-IMAGE_wc5osUxPK.webp?tr=w-3840",
+    "ctc": "Highest CTC - 1.4 Crore",
+    "description": "IIT Delhi is one of the premier engineering institutes in India, known for its strong industry connections and innovative research.",
+    "rating": 9.3,
+    "website":"https://home.iitd.ac.in/"
+  },
+  {
+    "id": 12,
+    "name": "IIM Ahmedabad",
+    "exact-location": "Vastrapur, Ahmedabad",
+    "location": "Gujarat",
+    "imageURL": "https://content3.jdmagicbox.com/comp/ahmedabad/62/079pf018562/catalogue/indian-institute-of-management-ahmedabad-vastrapur-ahmedabad-management-institutes-sorrvixey6.jpg",
+    "ctc": "Highest CTC - 90 LPA",
+    "description": "IIM Ahmedabad is one of the top management institutes in India, known for its rigorous academic curriculum and esteemed faculty.",
+    "rating": 9.6,
+    "website":"https://www.iima.ac.in/"
+  },
+  {
+    "id": 13,
+    "name": "University of Delhi",
+    "exact-location": "North Campus, New Delhi",
+    "location": "Delhi",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjdk2Tte9WSwy7KyVYvtx1oGEkLA5RCZ8vZljO0cSVoQ&s",
+    "ctc": "Highest CTC - 30 LPA",
+    "description": "The University of Delhi is one of India's largest and most prestigious universities, offering a wide range of undergraduate and postgraduate programs.",
+    "rating": 8.8,
+    "website":"https://www.du.ac.in/"
+  },
+  {
+    "id": 14,
+    "name": "IIT Madras",
+    "exact-location": "Chennai",
+    "location": "TN",
+    "imageURL": "https://www.sikshapedia.com/public/data/colleges/iit-madras-chennai-tamil-nadu/lpk7G2OCJE.webp",
+    "ctc": "Highest CTC - 1.3 Crore",
+    "description": "IIT Madras is one of the premier engineering institutes in India, known for its strong emphasis on research and innovation.",
+    "rating": 9.4,
+    "website":"https://www.iitm.ac.in/"
+  },
+  {
+    "id": 15,
+    "name": "Xavier Labour Relations Institute (XLRI)",
+    "exact-location": "Circuit House Area, Jamshedpur",
+    "location": "Jharkhand",
+    "imageURL": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Xlri_Campus%2C_Jamshedpur.jpg",
+    "ctc": "Highest CTC - 50 LPA",
+    "description": "XLRI is one of India's top management schools, known for its quality education and strong corporate connections.",
+    "rating": 9.0,
+    "website":"https://xlri.ac.in/"
+  },
+  {
+    "id": 16,
+    "name": "University of Calcutta",
+    "exact-location": "College Street, Kolkata",
+    "location": "WB",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReuVSXpNVG3gcM2ZSNX8uylgbu-U7hmk3Pu_EePToQ4Q&s",
+    "ctc": "Highest CTC - 22 LPA",
+    "description": "The University of Calcutta is one of the oldest universities in India, offering a wide range of courses in various disciplines.",
+    "rating": 8.6,
+    "website":"https://www.caluniv.ac.in/"
+  },
+  {
+    "id": 17,
+    "name": "IIT Kanpur",
+    "exact-location": "Kanpur",
+    "location": "UP",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFjxodn89r8sy0YqzoVi_39GieXlWdLjlWAQcOTaM2tQ&s",
+    "ctc": "Highest CTC - 1.4 Crore",
+    "description": "IIT Kanpur is one of the premier engineering institutes in India, known for its academic excellence and research contributions.",
+    "rating": 9.3,
+    "website":"https://www.iitk.ac.in/"
+  },
+  {
+    "id": 18,
+    "name": "Indian School of Business (ISB)",
+    "exact-location": "Gachibowli, Hyderabad",
+    "location": "Telangana",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbyvRVo8QTD9w8wxBISGvWq6SmR7gTf4MwUnjbc8jpTA&s",
+    "ctc": "Highest CTC - 75 LPA",
+    "description": "ISB is one of India's top business schools, offering world-class management education and industry-oriented programs.",
+    "rating": 9.1,
+    "website":"https://www.isb.edu/en.html"
+  },
+  {
+    "id": 19,
+    "name": "University of Hyderabad",
+    "exact-location": "Gachibowli, Hyderabad",
+    "location": "Telangana",
+    "imageURL": "https://media.licdn.com/dms/image/C511BAQHKiyrRx5VeVw/company-background_10000/0/1584484196619/university_of_hyderabad_cover?e=2147483647&v=beta&t=cZD5XrXuF1w0wzJ-StYD5HmRJkikGJ0psyQnRlTPTrU",
+    "ctc": "Highest CTC - 18 LPA",
+    "description": "The University of Hyderabad is a premier institution of postgraduate teaching and research, known for its multidisciplinary approach.",
+    "rating": 8.9,
+    "website":"https://uohyd.ac.in/"
+  },
+  {
+    "id": 20,
+    "name": "IISER Pune",
+    "exact-location": "Pashan, Pune",
+    "location": "Maharashtra",
+    "imageURL": "https://images.shiksha.com/mediadata/images/1553848739php6Uq08z_g.jpg",
+    "ctc": "Highest CTC - 35 LPA",
+    "description": "IISER Pune is one of the leading institutes for education and research in the field of science.",
+    "rating": 9.0,
+    "website":"https://www.iiserpune.ac.in/"
+  },
+  {
+    "id": 21,
+    "name": "IIM Calcutta",
+    "exact-location": "Joka, Kolkata",
+    "location": "WB",
+    "imageURL": "https://lh3.googleusercontent.com/p/AF1QipOu95hg39kFwcgF2z_7d1EEyE6xgyTcK-Y4Lqx0=s1360-w1360-h1020",
+    "ctc": "Highest CTC - 85 LPA",
+    "description": "IIM Calcutta is one of the oldest and finest management schools in India, known for its academic rigor and industry relevance.",
+    "rating": 9.5,
+    "website":"https://www.iimcal.ac.in/"
+  },
+  {
+    "id": 22,
+    "name": "Indian Statistical Institute (ISI)",
+    "exact-location": "Baranagar, Kolkata",
+    "location": "WB",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfUjeIFnz5xfEv2pCrnxvGucRXD5y23M4i2_zRMCjZYw&s",
+    "ctc": "Highest CTC - 1.2 Crore",
+    "description": "ISI is a renowned institution for research, education, and training in statistics and related sciences.",
+    "rating": 9.2,
+    "website":"https://www.isical.ac.in/"
+  },
+  {
+    "id": 23,
+    "name": "NIT Trichy",
+    "exact-location": "Tanjore Main Road, National Highway 67, Tiruchirappalli",
+    "location": "TN",
+    "imageURL": "https://www.nitt.edu/home/Library-2019.JPG",
+    "ctc": "Highest CTC - 28 LPA",
+    "description": "NIT Trichy is one of the premier institutions of engineering and technology in India, known for its academic excellence and industry interface.",
+    "rating": 8.8,
+    "website":"https://www.nitt.edu/"
+  },
+  {
+    "id": 24,
+    "name": "IIM Lucknow",
+    "exact-location": "Prabandh Nagar, Lucknow",
+    "location": "UP",
+    "imageURL": "https://www.iiml.ac.in/sites/default/files/2018-05/img-slider-4.jpg",
+    "ctc": "Highest CTC - 80 LPA",
+    "description": "IIM Lucknow is one of the top-ranked management institutes in India, known for its academic rigor and leadership development programs.",
+    "rating": 9.4,
+    "website":"https://www.iiml.ac.in/"
+  },
+  {
+    "id": 25,
+    "name": "IIT Roorkee",
+    "exact-location": "Roorkee",
+    "location": "Uttarakhand",
+    "imageURL": "https://www.iitr.ac.in/assets/56f4da26ed956730309fa1488611ee0f13b0ac95ebb1bc9b5d210e31ff70e79c_IITR12.jpg",
+    "ctc": "Highest CTC - 1.3 Crore",
+    "description": "IIT Roorkee is one of the oldest and most prestigious technical institutions in India, known for its tradition of excellence in teaching and research.",
+    "rating": 9.2,
+    "website":"https://www.iitr.ac.in/"
+  },
+  {
+    "id": 26,
+    "name": "IIT Guwahati",
+    "exact-location": "Guwahati",
+    "location": "Assam",
+    "imageURL": "https://images.indianexpress.com/2024/03/IIT-Guwahati.jpg",
+    "ctc": "Highest CTC - 1.2 Crore",
+    "description": "IIT Guwahati is one of the premier engineering institutes in India, known for its scenic campus and academic excellence.",
+    "rating": 9.0,
+    "website":"https://iitg.ac.in/"
+  },
+  {
+    "id": 27,
+    "name": "Tata Institute of Fundamental Research (TIFR)",
+    "exact-location": "Navy Nagar, Colaba, Mumbai",
+    "location": "Maharashtra",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfxCELgEGhfApQNp_Wnqvx9l0-9BgqqcoQwN7vPuPGmg&s",
+    "ctc": "Highest CTC - 1.1 Crore",
+    "description": "TIFR is a national centre of the Government of India, under the umbrella of the Department of Atomic Energy, as well as a deemed University awarding degrees for master's and doctoral programs.",
+    "rating": 9.3,
+    "website":"https://www.tifr.res.in/"
+  },
+  {
+    "id": 28,
+    "name": "IIM Kozhikode",
+    "exact-location": "Kozhikode",
+    "location": "Kerala",
+    "imageURL": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-65774,resizemode-75,msid-21462093/industry/services/education/iim-kozhikode-to-open-classroom-centres-in-jammu-and-kashmir.jpg",
+    "ctc": "Highest CTC - 75 LPA",
+    "description": "IIM Kozhikode is one of the premier management institutes in India, known for its innovative programs and industry collaborations.",
+    "rating": 9.1,
+    "website":"https://www.iimk.ac.in/"
+  },
+  {
+    "id": 29,
+    "name": "IIM Indore",
+    "exact-location": "Rau, Indore",
+    "location": "MP",
+    "imageURL": "https://img.jagranjosh.com/images/2022/April/1342022/278376058_5165109056873573_5121637013631957667_n.jpg",
+    "ctc": "Highest CTC - 70 LPA",
+    "description": "IIM Indore is one of the leading management institutes in India, known for its academic excellence and vibrant campus life.",
+    "rating": 9.2,
+    "website":"https://www.iimidr.ac.in/"
+  },
+  {
+    "id": 30,
+    "name": "Banaras Hindu University (BHU)",
+    "exact-location": "Varanasi",
+    "location": "UP",
+    "imageURL": "https://cdn.siasat.com/wp-content/uploads/2020/09/download-21.jpg",
+    "ctc": "Highest CTC - 20 LPA",
+    "description": "BHU is a prestigious central university located in Varanasi, known for its academic excellence and rich cultural heritage.",
+    "rating": 8.7,
+    "website":"https://bhu.ac.in/"
+  },
+  {
+    "id": 31,
+    "name": "IIT Bhubaneswar",
+    "exact-location": "Bhubaneswar",
+    "location": "Odisha",
+    "imageURL": "https://images.news18.com/ibnlive/uploads/2021/11/iit-bhubaneshwar.jpg",
+    "ctc": "Highest CTC - 1.1 Crore",
+    "description": "IIT Bhubaneswar is one of the newer IITs in India, known for its state-of-the-art infrastructure and academic rigor.",
+    "rating": 8.9,
+    "website":"https://new.iitbbs.ac.in/"
+  },
+  {
+    "id": 32,
+    "name": "IIM Shillong",
+    "exact-location": "Shillong",
+    "location": "Meghalaya",
+    "imageURL": "https://images.shiksha.com/mediadata/images/articles/1712212194php1dFGwj.jpeg",
+    "ctc": "Highest CTC - 60 LPA",
+    "description": "IIM Shillong is one of the premier management institutes in India, known for its focus on sustainability and social responsibility.",
+    "rating": 9.0,
+    "website":"https://www.iimshillong.ac.in/"
+  },
+  {
+    "id": 33,
+    "name": "NIT Warangal",
+    "exact-location": "Warangal",
+    "location": "Telangana",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7XSQSGTxH58Y0zDl4ImN6Tx89mi1VeSmuiJWBjYnAVA&s",
+    "ctc": "Highest CTC - 26 LPA",
+    "description": "NIT Warangal is one of the top NITs in India, known for its excellent academic programs and placement record.",
+    "rating": 8.6,
+    "website":"https://www.nitw.ac.in/"
+  },
+  {
+    "id": 34,
+    "name": "IIM Raipur",
+    "exact-location": "Raipur",
+    "location": "Chhattisgarh",
+    "imageURL": "https://iimraipur.ac.in/wp-content/uploads/2023/01/about-banner04.png",
+    "ctc": "Highest CTC - 65 LPA",
+    "description": "IIM Raipur is one of the newer IIMs in India, known for its dynamic academic environment and strong industry interface.",
+    "rating": 8.8,
+    "website":"https://iimraipur.ac.in/"
+  },
+  {
+    "id": 35,
+    "name": "IIT Patna",
+    "exact-location": "Patna",
+    "location": "Bihar",
+    "imageURL": "https://images.shiksha.com/mediadata/images/articles/1714565177phpbVUDAS.jpeg",
+    "ctc": "Highest CTC - 1.0 Crore",
+    "description": "IIT Patna is one of the premier technical institutes in India, known for its focus on cutting-edge research and innovation.",
+    "rating": 8.7,
+    "website":"https://www.iitp.ac.in/"
+  },
+  {
+    "id": 36,
+    "name": "IIM Ranchi",
+    "exact-location": "Ranchi",
+    "location": "Jharkhand",
+    "imageURL": "https://iimranchi.ac.in/media/2023/06/Landing-IIM-Ranchi.webp",
+    "ctc": "Highest CTC - 55 LPA",
+    "description": "IIM Ranchi is one of the leading management institutes in India, known for its focus on innovation and entrepreneurship.",
+    "rating": 8.9,
+    "website":"https://iimranchi.ac.in/"
+  },
+  {
+    "id": 37,
+    "name": "IIT Mandi",
+    "exact-location": "Mandi",
+    "location": "HP",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjBhk4zZfoglzJdn1V18r6dTG5ybO3M4EpxAc6QsJdzg&s",
+    "ctc": "Highest CTC - 1.1 Cr",
+    "description": "IIT Mandi is one of the newer IITs in India, known for its picturesque campus and strong academic programs.",
+    "rating": 8.6,
+    "website":"https://iimranchi.ac.in/"
+  },
+  {
+    "id": 38,
+    "name": "IIM Nagpur",
+    "exact-location": "Nagpur",
+    "location": "Maharashtra",
+    "imageURL": "https://www.iimnagpur.ac.in/wp-content/uploads/2022/02/Admin-Block-and-Faculty-Block-Front-View.jpg",
+    "ctc": "Highest CTC - 60 LPA",
+    "description": "IIM Nagpur is a newly established IIM, known for its industry-oriented curriculum and strong corporate connections.",
+    "rating": 8.7,
+    "website":"https://www.iimnagpur.ac.in/"
+  },
+  {
+    "id": 39,
+    "name": "NIT Surathkal",
+    "exact-location": "Surathkal",
+    "location": "Karnataka",
+    "imageURL": "https://images.collegedunia.com/public/college_data/images/appImage/15038956701443098931NITSurathkalNew.jpg?h=260&w=360&mode=crop",
+    "ctc": "Highest CTC - 27 LPA",
+    "description": "NIT Surathkal is one of the premier technical institutes in India, known for its excellent infrastructure and academic rigor.",
+    "rating": 8.8,
+    "website":"https://www.nitk.ac.in/"
+  },
+  {
+    "id": 40,
+    "name": "IIM Trichy",
+    "exact-location": "Tiruchirappalli",
+    "location": "TN",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_Iu6oO--qRo493hKG_rethVmAwBbp3E_ycccZFJuuhg&s",
+    "ctc": "Highest CTC - 70 LPA",
+    "description": "IIM Trichy is one of the newer IIMs in India, known for its strong industry interface and diverse student community.",
+    "rating": 9.0,
+    "website":"https://www.iimtrichy.ac.in/"
+  },
+  {
+    "id": 41,
+    "name": "IIT Jodhpur",
+    "exact-location": "Jodhpur",
+    "location": "Rajasthan",
+    "imageURL": "https://images.indianexpress.com/2023/10/IIT-Jodhpur-1.jpg",
+    "ctc": "Highest CTC - 1.0 Crore",
+    "description": "IIT Jodhpur is one of the newer IITs in India, known for its focus on interdisciplinary research and innovation.",
+    "rating": 8.5,
+    "website":"https://www.iitj.ac.in/"
+  },
+  {
+    "id": 42,
+    "name": "IIM Bodh Gaya",
+    "exact-location": "Bodh Gaya",
+    "location": "Bihar",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxdLMEv0YZxNx1PVIki_URcM1GbpxCSvVEeA1SWpArtA&s",
+    "ctc": "Highest CTC - 50 LPA",
+    "description": "IIM Bodh Gaya is one of the newer IIMs in India, known for its focus on sustainable development and social entrepreneurship.",
+    "rating": 8.6,
+    "website":"https://iimbg.ac.in/"
+  },
+  {
+    "id": 43,
+    "name": "IIT Hyderabad",
+    "exact-location": "Sangareddy district, Telangana",
+    "location": "Telangana",
+    "imageURL": "https://analyticsindiamag.com/wp-content/uploads/2018/10/iit-h.jpg",
+    "ctc": "Highest CTC - 1.2 Crore ",
+    "description": "IIT Hyderabad is one of the premier technical institutes in India, known for its cutting-edge research and vibrant campus life.",
+    "rating": 9.1,
+    "website":"https://www.iith.ac.in/"
+  },
+  {
+    "id": 44,
+    "name": "IIM Sambalpur",
+    "exact-location": "Sambalpur",
+    "location": "Odisha",
+    "imageURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-A99aBWfZjdZCgXbtMoLqru05vbbhTHwstAmZDlFmLQ&s",
+    "ctc": "Highest CTC - 65 LPA",
+    "description": "IIM Sambalpur is one of the newer IIMs in India, known for its focus on rural management and sustainable development.",
+    "rating": 8.7,
+    "website":"https://iimsambalpur.ac.in/"
+  },
+  {
+    "id": 45,
+    "name": "NIT Silchar",
+    "exact-location": "Silchar",
+    "location": "Assam",
+    "imageURL": "https://img.collegepravesh.com/2020/07/NIT-Silchar.jpg",
+    "ctc": "Highest CTC - 26 LPA",
+    "description": "NIT Silchar is one of the top NITs in India, known for its strong emphasis on research and innovation in engineering and technology.",
+    "rating": 8.7,
+    "website":"http://www.nits.ac.in/"
+  },
+  {
+    id: 43,
+    name: "Indian Institute of Technology Roorkee",
+    "exact-location": "Roorkee, Uttarakhand",
+    location: "Uttarakhand",
+    imageURL: "https://collegedunia.com/university/25992-iit-roorkee-indian-institute-of-technology-iitr-roorkee/gallery", // gallery page (use specific image from there)
+    ctc: "Highest CTC - ₹1.30 Crore", // domestic highest approx :contentReference[oaicite:0]{index=0}
+    description: "IIT Roorkee is one of the oldest IITs, known for strong engineering programs, rich campus history, and significant research output.",
+    rating: 9.2,
+    website: "https://www.iitr.ac.in/"
+  },
+  {
+    id: 44,
+    name: "Indian Institute of Technology Kharagpur",
+    "exact-location": "Kharagpur, West Bengal",
+    location: "West Bengal",
+    imageURL: "", // need to add an image URL
+    ctc: "Highest CTC - ~₹2.68 Crore", // approximate as per placement reports :contentReference[oaicite:1]{index=1}
+    description: "IIT Kharagpur offers a wide range of engineering disciplines, robust infrastructure, and historic legacy.",
+    rating: 9.1,
+    website: "https://www.iitkgp.ac.in/"
+  },
+  {
+    id: 45,
+    name: "Birla Institute of Technology & Science, Pilani (BITS Pilani)",
+    "exact-location": "Pilani, Rajasthan",
+    location: "Rajasthan",
+    imageURL: "", 
+    ctc: "Highest CTC - ~₹1.50 Crore", // approximate from various reports
+    description: "BITS Pilani is a premier private institute known for academic flexibility and strong alumni network.",
+    rating: 8.8,
+    website: "https://www.bits-pilani.ac.in/"
+  },
+  {
+    id: 46,
+    name: "Indian Institute of Technology Indore",
+    "exact-location": "Indore, Madhya Pradesh",
+    location: "Madhya Pradesh",
+    imageURL: "", 
+    ctc: "Highest CTC - ~₹1.0 Crore", // approximate
+    description: "IIT Indore is among the newer IITs with modern infrastructure and emerging research strength.",
+    rating: 8.9,
+    website: "https://www.iiti.ac.in/"
+  },
+  {
+    id: 47,
+    name: "National Institute of Technology Rourkela",
+    "exact-location": "Rourkela, Odisha",
+    location: "Odisha",
+    imageURL: "", 
+    ctc: "Highest CTC - ~₹1.0 Crore", // approximate
+    description: "NIT Rourkela is a leading NIT with strong academic, technical programs and good placement records.",
+    rating: 8.7,
+    website: "https://nitrkl.ac.in/"
+  },
+  {
+    id: 48,
+    name: "S.R.M. Institute of Science and Technology",
+    "exact-location": "Chennai, Tamil Nadu",
+    location: "Tamil Nadu",
+    imageURL: "", 
+    ctc: "Highest CTC - ~₹75 LPA", // approximate
+    description: "SRM IST is a reputed private university strong in engineering and technology disciplines.",
+    rating: 8.6,
+    website: "https://www.srmist.edu.in/"
+  },
+  {
+    id: 49,
+    name: "National Institute of Technology Karnataka, Surathkal (NIT Surathkal)",
+    "exact-location": "Surathkal, Karnataka",
+    location: "Karnataka",
+    imageURL: "", 
+    ctc: "Highest CTC - ~₹1.0 Crore", // approximate
+    description: "NIT Surathkal is one of the premier technical institutes in India, known for excellent infrastructure and rigorous academic programs.",
+    rating: 8.8,
+    website: "https://www.nitk.ac.in/"
+  },
+  {
+    id: 50,
+    name: "Jadavpur University",
+    "exact-location": "Kolkata, West Bengal",
+    location: "West Bengal",
+    imageURL: "", 
+    ctc: "Highest CTC - ~₹80-90 LPA", // approximate
+    description: "Jadavpur University is a premier public university with strong engineering faculties and research culture.",
+    rating: 8.5,
+    website: "http://www.jaduniv.edu.in/"
+  }
+  
+] 
+export default collegesData;

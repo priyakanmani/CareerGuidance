@@ -1,83 +1,45 @@
-import React, { useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import LoginScreen from "./components/LoginScreen";
-import AdminLogin from "./components/AdminDashboard/AdminLogin";
-import AdminDashboardPage from "./components/AdminDashboard/AdminDashboard";
-import ManagerDashboardPage from "./components/ManagerDashboard/ManagerDashboard"; 
-import DashboardPage from "./components/AdminDashboard/pages/DashboardPage";
-import CartsPage from "./components/AdminDashboard/pages/CartPage";
-import CustomersPage from "./components/AdminDashboard/pages/CustomersPage";
-import OrdersPage from "./components/AdminDashboard/pages/OrdersPage";
-import AnalyticsPage from "./components/AdminDashboard/pages/AnalyticsPage";
-import UserDashboard from "./components/UserDashboard/UserDashboard";
-import ManagerLogin from "./components/ManagerDashboard/ManagerLogin";
-import Overview from "./components/ManagerDashboard/pages/Dashboard";
-import ProductManagement from "./components/ManagerDashboard/pages/ProductManagement";
-import ProtectedRoute from "./components/ManagerDashboard/ProtectedRoute";
-import User from "./components/UserDashboard/UserDashboard";
-import ProtectedRouteAdmin from "./components/AdminDashboard/ProtectedRouteAdmin";
-import SalesAnalytics from "./components/ManagerDashboard/pages/SalesAnalytics";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar/navbar";
+import Home from "./components/Home/homepage";
+import Quiz from "./components/Quiz/quizpage";
+import CareerPath from "./components/CareerPath/careerpath";
+import Colleges from "./components/Colleges/colleges";
+import TimeLine from "./components/TimeLine/timeline";
+import Profile from "./components/Profile/profile";
+import Footer from "./components/Footer/footer";
 
-const App = () => {
-  const [userRole, setUserRole] = useState("");
-  const [userName, setUserName] = useState("");
+// Dummy pages (you can replace with your own components later)
 
-  const handleRoleSelection = (role) => {
-    setUserRole(role);
-    if (role === "admin") setUserName("Admin User");
-    else if (role === "manager") setUserName("Sarah Manager");
-    else setUserName("Mike Staff");
-  };
+function Database() {
+  return <h2 className="text-center text-2xl mt-10">Database Page</h2>;
+}
 
+function Collections() {
+  return <h2 className="text-center text-2xl mt-10">Collections Page</h2>;
+}
+
+function About() {
+  return <h2 className="text-center text-2xl mt-10">About Page</h2>;
+}
+
+function App() {
   return (
     <Router>
-      <Routes>
-        {/* Login Routes */}
-        <Route path="/" element={<LoginScreen handleRoleSelection={handleRoleSelection} />} />
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/manager/login" element={<ManagerLogin />} />
-        <Route path="/user" element={<User />} />
-
-        {/* User Dashboard */}
-        <Route path="/user/dashboard" element={<UserDashboard />} />
-
-        {/* Manager Dashboard (Protected) */}
-        <Route 
-          path="/manager/*" 
-          element={
-            <ProtectedRoute>
-              <ManagerDashboardPage userName={userName} />
-            </ProtectedRoute>
-          }
-        >
-          <Route index element={<Overview />} />
-          <Route path="overview" element={<Overview />} />
-          <Route path="products" element={<ProductManagement />} />
-          <Route path="sales" element={<SalesAnalytics />} />
-        </Route>
-
-        {/* Admin Dashboard (Protected) */}
-        <Route 
-          path="/admin/*" 
-          element={
-            <ProtectedRouteAdmin>
-              <AdminDashboardPage />
-            </ProtectedRouteAdmin>
-          }
-        >
-          <Route index element={<DashboardPage />} />
-          <Route path="dashboard" element={<DashboardPage />} />
-          <Route path="carts" element={<CartsPage />} />
-          <Route path="customers" element={<CustomersPage />} />
-          <Route path="orders" element={<OrdersPage />} />
-          <Route path="analytics" element={<AnalyticsPage />} />
-        </Route>
-
-        {/* Fallback */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Navbar />
+      <div className="p-6">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/quiz" element={<Quiz />} />
+          <Route path="/careers" element={<CareerPath />} />
+          <Route path="/colleges" element={<Colleges />} />
+          <Route path="/timeline" element={<TimeLine />} />
+          <Route path="/profile" element={<Profile />} />
+        </Routes>
+      </div>
+      <Footer />
     </Router>
   );
-};
+}
 
 export default App;
